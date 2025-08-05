@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
-import { getUserDetails, search } from '../service/apicalls';
+import { search } from '../service/apicalls';
+import { useNavigate } from "react-router-dom"
 function GitHubUserSearch() {
+
+  const navigate = useNavigate();
 
   const [text, setText] = useState('');
   const [users, setUsers] = useState([]);
@@ -23,8 +26,7 @@ function GitHubUserSearch() {
   }, [text]);
 
   async function getUser(user){
-    let user_details=await getUserDetails(user.login);
-    console.log(user_details)
+    navigate(user.login)
   }
 
   return (
